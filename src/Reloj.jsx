@@ -14,14 +14,21 @@ function Reloj() {
   const [zone, setZone] = useState(
     Intl.DateTimeFormat().resolvedOptions().timeZone
   );
+  const [darkMode, setDarkMode] = useState(
+    localStorage.getItem("theme") === "dark"
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
       setTime(new Date());
     }, 1000);
-
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    document.body.className = darkMode ? "dark" : "light";
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   const formatTime = (date) => {
     return new Intl.DateTimeFormat("es-ES", {
@@ -45,6 +52,13 @@ function Reloj() {
   return (
     <div className="app">
       <div className="clock-card">
+        <button
+          className="theme-toggle"
+          onClick={() => setDarkMode(!darkMode)}
+        >
+          {darkMode ? "☀️ Claro" : "🌙 Oscuro"}
+        </button>
+
         <select
           className="timezone-select"
           value={zone}
