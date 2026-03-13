@@ -59,7 +59,7 @@ body {
   border: none;
   outline: none;
   font-size: 1rem;
-  background: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.15);
   color: white;
   backdrop-filter: blur(10px);
   cursor: pointer;
@@ -68,4 +68,8 @@ body {
 
 .timezone-select:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+select option {
+    background-color: #cdcdcd; /* Fundo branco nas opções */
+    color: #333;            /* Texto escuro nas opções */
 }
